@@ -1,6 +1,3 @@
-"""Saves residuals.png (Figure 1 of the report) from the runs in main.py
-and shows it in a window."""
-
 import sys
 from pathlib import Path
 
@@ -11,7 +8,7 @@ HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent))
 from main import ITERATIVE, SYSTEMS, TOL, iterate
 
-STYLES = {  # colour, marker, label
+STYLES = {
     "Jacobi": ("#257de0", "o", "Jacobi"),
     "Gauss-Seidel": ("#f47230", "s", "Gauss–Seidel"),
     "SOR": ("#00b894", "^", "SOR (ω = 1.1)"),
@@ -30,7 +27,7 @@ for panel, (name, (A, b)) in zip(panels, SYSTEMS.items()):
                        marker=marker, label=label, linewidth=1.8,
                        markersize=5, markeredgecolor="white",
                        markeredgewidth=0.6, markevery=max(1, run.updates // 12))
-        if run.status == "converged":      # write the sweep count at the end
+        if run.status == "converged":
             left = name == "P3" and method == "Gauss-Seidel"
             panel.annotate(run.updates, (run.updates, run.residual),
                            xytext=(-5 if left else 5, -3),
@@ -56,5 +53,5 @@ figure.legend(handles, labels, loc="lower center", ncol=3, frameon=False,
               handlelength=1.8, columnspacing=2.2)
 figure.tight_layout(rect=(0, 0.08, 1, 1), w_pad=1.2)
 figure.savefig(HERE / "residuals.png", dpi=300)
-figure.set_dpi(180)  # bigger window; at 100 dpi some Calibri labels vanish
-plt.show()  # the script ends when the window is closed
+figure.set_dpi(180)
+plt.show()
