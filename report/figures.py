@@ -1,11 +1,9 @@
-"""Draws residuals.png (Figure 1 of the report) from the runs in main.py."""
+"""Saves residuals.png (Figure 1 of the report) from the runs in main.py
+and shows it in a window."""
 
 import sys
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")  # write the PNG without opening a window
 import matplotlib.pyplot as plt
 from matplotlib.ticker import MaxNLocator
 
@@ -58,3 +56,5 @@ figure.legend(handles, labels, loc="lower center", ncol=3, frameon=False,
               handlelength=1.8, columnspacing=2.2)
 figure.tight_layout(rect=(0, 0.08, 1, 1), w_pad=1.2)
 figure.savefig(HERE / "residuals.png", dpi=300)
+figure.set_dpi(180)  # bigger window; at 100 dpi some Calibri labels vanish
+plt.show()  # the script ends when the window is closed
